@@ -170,8 +170,8 @@ class Bot:
         if seq > self.pause_until:
             for sym in ranked:
                 info = infos[sym]
-                strong = (scores[sym] > 0.55 and info["trend"] > -0.002
-                          and info["r6"] > -0.01 and info["r12"] > -0.03)
+                strong = (scores[sym] > 0.0 and info["trend"] > -0.01
+                          and info["r6"] > -0.035 and info["r12"] > -0.06)
                 if strong and seq >= self.cooldown_until.get(sym, -1):
                     desired.append(sym)
                 if len(desired) >= MAX_HOLDINGS:
@@ -233,7 +233,7 @@ class Bot:
             if len(orders) >= self.max_orders:
                 break
             vol = infos[sym]["vol"]
-            weight = self.max_weight * min(1.0, max(0.45, 0.018 / vol))
+            weight = self.max_weight * min(1.0, max(0.7, 0.035 / vol))
             weight = max(MIN_WEIGHT, min(self.max_weight, weight))
             if sym in desired and sym not in positions and slots <= 0:
                 continue
